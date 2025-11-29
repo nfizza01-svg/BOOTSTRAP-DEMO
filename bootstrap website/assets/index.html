@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="shortcut icon" href="../assets/logo.png" type="image/x-icon">
+    <title>Bootstrap E-Shop</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <style>
+      body { padding-top: 70px; }
+
+      .hero { 
+        background: linear-gradient(135deg,#667eea,#764ba2); 
+        color: white; 
+        padding: 4rem 0; 
+      }
+
+      .hero video {
+        width: 100%;
+        max-height: 380px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 20px;
+      }
+
+      .product-card { 
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      }
+
+      .fade-in {
+        opacity: 0;
+        animation: fadeIn 1s ease-in forwards;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .product-img { height: 160px; object-fit: cover; }
+
+      footer { background:#f8f9fa; padding:2rem 0; margin-top:40px; }
+    </style>
+  </head>
+
+  <body class="fade-in">
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#home">E-Shop</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMain">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
+
+          <div class="d-flex align-items-center position-relative">
+            <button class="btn btn-outline-primary me-2" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button>
+            <button class="btn btn-primary me-3" data-bs-toggle="modal" data-bs-target="#signupModal">Sign up</button>
+
+            <button id="cartBtn" class="btn btn-light position-relative">
+              <i class="bi bi-cart3"></i>
+              <span id="cartCount" class="badge bg-danger text-white rounded-pill cart-badge d-none">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero text-center">
+      <div class="container">
+        <video src="../assets/7020000_Abstract_Advertisement_3840x2160.mp4" autoplay muted loop></video>
+        <h1 class="display-5 fw-bold">Welcome to E-Shop</h1>
+        <p class="lead">A demo Bootstrap shop</p>
+        <a href="#products" class="btn btn-light btn-lg mt-3">Browse Products</a>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products" class="container py-5">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="h4">Featured Products</h2>
+        <button id="showCartTop" class="btn btn-outline-secondary btn-sm"><i class="bi bi-cart3"></i> Cart</button>
+      </div>
+
+      <div class="row g-4">
+
+        <!-- PRODUCT TEMPLATE (9 Products) -->
+        <script>
+  const products = [
+    { id: 1, name: "Classic Sneakers", price: 49.99, img: "../assets/sneakers.jpeg" },
+    { id: 2, name: "Wireless Headphones", price: 79.00, img: "../assets/headphones-stereo-equipment-single-object-technology-generated-by-ai.jpg" },
+
+    /* ✔ FIXED WALLET PRODUCT */
+    { id: 3, name: "Leather Wallet", price: 29.50, img: "../assets/leather wallet'.jpeg" },
+
+    { id: 4, name: "Smart Watch", price: 119.99, img: "../assets/smart watch.jpeg" },
+    { id: 5, name: "Sunglasses", price: 24.99, img: "../assets/sunglass.jpeg" },
+    { id: 6, name: "Backpack", price: 39.00, img: "../assets/backpack.jpeg" },
+    { id: 7, name: "Coffee Mug", price: 12.00, img: "../assets/coffe mug.jpeg" },
+    { id: 8, name:"Desk Lamp", price:22.50, img:"../assets/desk lamp.jpeg"},
+    { id: 9, name:"Notebook", price:6.75, img:"../assets/notebook.jpeg"}
+  ];
+</script>
+
+
+        <div id="productGrid" class="row g-4"></div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="container py-5">
+      <h2 class="h4 mb-3">About</h2>
+      <p>This shop demonstrates Bootstrap 5 layout, product cards, and a full cart system.</p>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="container py-5">
+      <h2 class="h4 mb-3">Contact</h2>
+      <form id="contactForm">
+        <div class="mb-3">
+          <label class="form-label">Full name</label>
+          <input required class="form-control" name="name">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input required type="email" class="form-control" name="email">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Message</label>
+          <textarea class="form-control" rows="4" name="msg"></textarea>
+        </div>
+        <button class="btn btn-primary">Send</button>
+      </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container text-center">
+        <p>&copy; <span id="year"></span> E-Shop Demo</p>
+      </div>
+    </footer>
+
+    <!-- CART SIDEBAR -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartCanvas">
+      <div class="offcanvas-header">
+        <h5>Your Cart</h5>
+        <button class="btn-close" data-bs-dismiss="offcanvas"></button>
+      </div>
+      <div class="offcanvas-body d-flex flex-column">
+        <div id="cartItems"></div>
+
+        <div class="mt-auto">
+          <div class="d-flex justify-content-between mb-2">
+            <strong>Total:</strong>
+            <span id="cartTotal">$0.00</span>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button id="checkoutBtn" class="btn btn-primary w-100">Checkout</button>
+            <button id="clearCart" class="btn btn-outline-secondary w-50">Clear</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PAYMENT MODAL -->
+    <div class="modal fade" id="paymentModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5>Payment</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <p class="text-success fw-bold">Payment successful! (Demo only)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Render Products
+      const grid = document.getElementById("productGrid");
+      products.forEach(p => {
+        grid.innerHTML += `
+          <div class="col-sm-6 col-md-4 fade-in">
+            <div class="card product-card h-100">
+              <img src="${p.img}" class="card-img-top product-img">
+              <div class="card-body d-flex flex-column">
+                <h5>${p.name}</h5>
+                <p class="text-muted">${p.price}$</p>
+                <button class="btn btn-primary mt-auto btn-add"
+                        data-id="${p.id}" data-name="${p.name}" data-price="${p.price}">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>`;
+      });
+
+      // Cart System
+      const cart = {
+        items: JSON.parse(localStorage.getItem("cart") || "[]"),
+
+        save() {
+          localStorage.setItem("cart", JSON.stringify(this.items));
+          renderCart();
+        },
+
+        add(item) {
+          let exists = this.items.find(x => x.id === item.id);
+          exists ? exists.qty++ : this.items.push({...item, qty:1});
+          this.save();
+        },
+
+        increase(id) { this.items.find(i=>i.id===id).qty++; this.save(); },
+        decrease(id) {
+          let x = this.items.find(i=>i.id===id);
+          if(x.qty>1) x.qty--; else this.remove(id);
+          this.save();
+        },
+
+        remove(id) {
+          this.items = this.items.filter(i=>i.id!==id);
+          this.save();
+        },
+
+        clear() { this.items = []; this.save(); }
+      };
+
+      // Render Cart Sidebar
+      function renderCart(){
+        const cartItems = document.getElementById("cartItems");
+        const cartCount = document.getElementById("cartCount");
+        const cartTotal = document.getElementById("cartTotal");
+
+        cartItems.innerHTML = "";
+        let total = 0;
+        let count = 0;
+
+        cart.items.forEach(it => {
+          count += it.qty;
+          total += it.qty * it.price;
+
+          cartItems.innerHTML += `
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <div>
+                <strong>${it.name}</strong><br>
+                <small class="text-muted">$${it.price} × ${it.qty}</small>
+              </div>
+              <div>
+                <button class="btn btn-sm btn-outline-secondary btn-dec" data-id="${it.id}">-</button>
+                <button class="btn btn-sm btn-outline-secondary btn-inc" data-id="${it.id}">+</button>
+                <button class="btn btn-sm btn-danger btn-del" data-id="${it.id}">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+            </div>`;
+        });
+
+        cartTotal.textContent = "$" + total.toFixed(2);
+
+        if(count > 0) {
+          cartCount.textContent = count;
+          cartCount.classList.remove("d-none");
+        } else {
+          cartCount.classList.add("d-none");
+        }
+      }
+
+      // Add to Cart buttons
+      document.addEventListener("click", e=>{
+        if(e.target.classList.contains("btn-add")){
+          cart.add({
+            id: Number(e.target.dataset.id),
+            name: e.target.dataset.name,
+            price: Number(e.target.dataset.price)
+          });
+        }
+
+        if(e.target.classList.contains("btn-inc"))
+          cart.increase(Number(e.target.dataset.id));
+
+        if(e.target.classList.contains("btn-dec"))
+          cart.decrease(Number(e.target.dataset.id));
+
+        if(e.target.classList.contains("btn-del"))
+          cart.remove(Number(e.target.dataset.id));
+      });
+
+      document.getElementById("clearCart").onclick = ()=>cart.clear();
+
+      // Cart open buttons
+      const offcanvasCart = new bootstrap.Offcanvas("#cartCanvas");
+      document.getElementById("cartBtn").onclick = ()=>offcanvasCart.show();
+      document.getElementById("showCartTop").onclick = ()=>offcanvasCart.show();
+
+      // Checkout
+      document.getElementById("checkoutBtn").onclick = ()=>{
+        new bootstrap.Modal("#paymentModal").show();
+        cart.clear();
+      };
+
+      // Year
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      renderCart();
+    </script>
+
+  </body>
+</html>
